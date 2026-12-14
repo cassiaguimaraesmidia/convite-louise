@@ -3,17 +3,17 @@ CONVITE DIGITAL — LOUISE 3 ANOS | TOY STORY
 Como usar:
 1. Extraia o ZIP mantendo a pasta assets junto do index.html.
 2. Abra index.html no navegador para visualizar.
-3. Para publicar, envie a pasta inteira para sua hospedagem (GitHub Pages, por exemplo).
+3. Publique a pasta inteira no repositório GitHub Pages.
 
-Detalhes:
-- Abertura "Feito com carinho por Cassia".
-- Buzz reposicionado mais alto na tela final.
-- Contagem regressiva em texto branco, sem caixas.
-- Data do evento: sábado, 16 de janeiro de 2027, às 15h.
-- Botões arredondados e mais delicados.
-- Bola quicando e iniciando o vídeo de transição.
-- Música Amigo Estou Aqui na tela principal, com controle de áudio.
-- Confirmação / não comparecimento pelo WhatsApp e link do Maps.
+Inclui:
+- Abertura rosa "Feito com carinho por Cassia".
+- Bola animada, vídeo de transição e vídeo principal.
+- Música Amigo Estou Aqui: tentativa de iniciar no toque da bola (melhor compatibilidade com iPhone/Safari).
+- Se o iPhone bloquear o áudio, o botão ♫ fica destacado para iniciar com um toque.
+- Contagem regressiva para sábado, 16/01/2027, às 15h.
+- Confirmação de presença e aviso de ausência pelo WhatsApp.
+- Link de localização.
+- Novo botão "Sugestões de presente" com popup: roupas tamanho 4, sapatos número 25 e brinquedos.
 
-Observação: navegadores podem bloquear reprodução automática de áudio até haver interação.
-A música começa após a pessoa tocar na bola e assistir à transição.
+Observação sobre iPhone:
+O Safari pode bloquear áudio automático. O convite inicia a reprodução no primeiro toque da bola, que é a interação do usuário. Se o sistema ainda bloquear, basta tocar no ícone de música na tela final.

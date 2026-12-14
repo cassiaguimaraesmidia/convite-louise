@@ -202,6 +202,25 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}
  .event-date{font-size:10px}
 }
 
+
+/* Sugestões de presente — cartões delicados */
+.gift-button{background:linear-gradient(180deg,#f8b4d0,#ec8fb8);color:#713052;border-color:#fff;text-shadow:0 1px 0 #fff8}
+.gift-modal{position:fixed;z-index:30;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(49,25,48,.58);backdrop-filter:blur(5px)}
+.gift-modal.open{display:flex}
+.gift-card{position:relative;width:min(92vw,420px);max-height:86svh;overflow:auto;padding:23px 17px 18px;border:3px solid #fff;border-radius:24px;background:linear-gradient(155deg,#fff7fb,#ffe0ed);color:#713052;box-shadow:0 12px 35px #4d234866;text-align:center}
+.gift-card h2{margin:3px 28px 6px;font-size:clamp(19px,5vw,24px);line-height:1.1;color:#a34d78}
+.gift-card p{margin:0 0 14px;font-size:12px;font-weight:650;color:#8b5670}
+.gift-close{position:absolute;right:9px;top:8px;width:32px;height:32px;border:0;border-radius:50%;background:#ed8fb8;color:white;font-size:23px;font-weight:900}
+.gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gift-item{min-width:0;padding:8px 6px 10px;border:1.5px solid #f3b4ce;border-radius:16px;background:#fff;box-shadow:0 3px 8px #a45d7c18}
+.gift-item img{width:100%;height:112px;object-fit:contain;border-radius:10px;background:#fff8fb}
+.gift-item strong{display:block;margin-top:7px;font-size:12px;line-height:1.2;color:#793b5a}
+.gift-item span{display:block;margin-top:4px;font-size:10px;color:#a15d7b;font-weight:700}
+.gift-foot{margin-top:12px;font-size:10px;color:#9a6880}
+.music-toggle.needs-tap{animation:musicPulse 1.2s ease-in-out infinite;background:#ed8fb8}
+@keyframes musicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(max-width:370px){.gift-grid{gap:5px}.gift-item{padding:6px 4px}.gift-item img{height:88px}.gift-item strong{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -244,6 +263,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}
     <div class="unit"><span class="num" id="seconds">--</span><span class="caption">SEG</span></div>
    </div>
    <button id="open-rsvp" class="action confirm">💬 CONFIRMAR PRESENÇA</button>
+   <button id="open-gifts" class="action gift-button">🎁 SUGESTÕES DE PRESENTE</button>
    <a id="location-link" class="action location" href="https://maps.app.goo.gl/A3bY6FVpvgAiBBmi9" target="_blank" rel="noopener">📍 COMO CHEGAR</a>
   </div>
  </div>
@@ -255,6 +275,29 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}
   <p>Confirme sua presença na festa de 3 anos da Louise!</p>
   <a id="yes-link" class="action confirm" target="_blank" rel="noopener">✅ SIM, EU VOU!</a>
   <a id="no-link" class="action no" target="_blank" rel="noopener">❌ NÃO PODEREI IR</a>
+ </div>
+</div>
+
+<div id="gift-modal" class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+ <div class="gift-card">
+  <button class="gift-close" id="close-gifts" aria-label="Fechar">×</button>
+  <h2 id="gift-title">Sugestões de presente 🎀</h2>
+  <p>Sua presença é o presente mais especial! Mas, se quiser presentear a Louise:</p>
+  <div class="gift-grid">
+   <div class="gift-item">
+    <img src="assets/sugestao-roupa.png" alt="Sugestão de roupa infantil">
+    <strong>Roupas</strong><span>Tamanho 4</span>
+   </div>
+   <div class="gift-item">
+    <img src="assets/sugestao-bota.png" alt="Sugestão de calçado infantil">
+    <strong>Sapatos</strong><span>Número 25</span>
+   </div>
+   <div class="gift-item">
+    <img src="assets/sugestao-brinquedo.png" alt="Sugestão de brinquedo Toy Story">
+    <strong>Brinquedos</strong><span>Ela vai amar!</span>
+   </div>
+  </div>
+  <div class="gift-foot">Com carinho, obrigada! 💗</div>
  </div>
 </div>
 </main>
@@ -284,29 +327,64 @@ setTimeout(()=>{
   show('opening');
  },520);
 },2200);
-async function enterTransition(){
+let musicStartedFromGesture=false;
+function startMusicFromGesture(){
+ // iOS Safari exige que play() seja chamado diretamente durante o toque.
+ music.currentTime=0;
+ music.muted=false;
+ music.volume=0;
+ const attempt=music.play();
+ if(attempt && typeof attempt.then==='function'){
+  attempt.then(()=>{
+   musicStartedFromGesture=true;
+   document.getElementById('music-toggle').classList.remove('needs-tap');
+  }).catch(()=>{
+   musicStartedFromGesture=false;
+   document.getElementById('music-toggle').classList.add('needs-tap');
+   document.getElementById('music-note').textContent='Toque em ♫ para ouvir a música';
+   document.getElementById('music-note').classList.add('show');
+  });
+ }
+}
+function enterTransition(){
+ // Dispara o áudio no mesmo gesto do toque na bola, antes do vídeo de transição.
+ startMusicFromGesture();
  show('transition-screen');
  transition.currentTime=0;
- try{await transition.play()}catch(e){showFinal()}
+ transition.play().catch(()=>showFinal());
 }
 function showFinal(){
  transition.pause();
  show('final-screen');
  finalVideo.currentTime=0;
  finalVideo.play().catch(()=>{});
- music.currentTime=0; music.volume=.72; music.muted=false;
- music.play().then(()=>{document.getElementById('music-note').classList.add('show');setTimeout(()=>document.getElementById('music-note').classList.remove('show'),3000)}).catch(()=>{
+ if(musicStartedFromGesture && !music.paused){
+  music.muted=false;
+  music.volume=0;
+  const fade=setInterval(()=>{
+   music.volume=Math.min(.72,music.volume+.06);
+   if(music.volume>=.72)clearInterval(fade);
+  },120);
+  document.getElementById('music-note').classList.add('show');
+  setTimeout(()=>document.getElementById('music-note').classList.remove('show'),2800);
+ }else{
+  document.getElementById('music-toggle').classList.add('needs-tap');
   document.getElementById('music-note').textContent='Toque em ♫ para ouvir a música';
   document.getElementById('music-note').classList.add('show');
- });
+ }
 }
 document.getElementById('ball').addEventListener('click',enterTransition);
 transition.addEventListener('ended',showFinal);
 document.getElementById('skip-transition').addEventListener('click',showFinal);
 document.getElementById('music-toggle').addEventListener('click',async()=>{
- if(music.paused){music.muted=false;music.volume=.72;try{await music.play()}catch(e){}}
- else music.muted=!music.muted;
- document.getElementById('music-toggle').textContent=music.muted?'🔇':'♫';
+ const btn=document.getElementById('music-toggle');
+ if(music.paused || music.muted){
+  music.muted=false;music.volume=.72;
+  try{await music.play();musicStartedFromGesture=true;btn.classList.remove('needs-tap');btn.textContent='♫'}
+  catch(e){btn.classList.add('needs-tap');document.getElementById('music-note').textContent='Não foi possível iniciar. Toque novamente.'}
+ }else{
+  music.muted=true;btn.textContent='🔇';
+ }
  document.getElementById('music-note').textContent=music.muted?'Música pausada':'Amigo estou aqui';
  document.getElementById('music-note').classList.add('show');
  setTimeout(()=>document.getElementById('music-note').classList.remove('show'),1800);
@@ -330,7 +408,13 @@ document.getElementById('open-rsvp').addEventListener('click',()=>rsvp.classList
 document.getElementById('close-rsvp').addEventListener('click',()=>rsvp.classList.remove('open'));
 rsvp.addEventListener('click',e=>{if(e.target===rsvp)rsvp.classList.remove('open')});
 document.getElementById('yes-link').addEventListener('click',()=>rsvp.classList.remove('open'));
+
 document.getElementById('no-link').addEventListener('click',()=>rsvp.classList.remove('open'));
+const giftModal=document.getElementById('gift-modal');
+document.getElementById('open-gifts').addEventListener('click',()=>giftModal.classList.add('open'));
+document.getElementById('close-gifts').addEventListener('click',()=>giftModal.classList.remove('open'));
+giftModal.addEventListener('click',e=>{if(e.target===giftModal)giftModal.classList.remove('open')});
+
 </script>
 </body>
 </html>
