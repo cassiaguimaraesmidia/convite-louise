@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#70c7ee">
+<meta name="description" content="Convite especial — Louise faz 3 anos!">
+<title>Louise • 3 anos | Toy Story</title>
+<style>
+:root{--blue:#70c7ee;--navy:#102b67;--red:#e92332;--yellow:#ffe51b;--cream:#fff8df}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#70c7ee;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow:hidden}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s ease;background:#70c7ee}
+.screen.active{display:flex;visibility:visible}
+.screen.active.visible{opacity:1}
+.stage{position:relative;width:min(100vw,56.25svh);height:min(177.78vw,100svh);aspect-ratio:9/16;overflow:hidden;flex:0 0 auto;background:#70c7ee;box-shadow:0 12px 40px #183d5b44}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#opening{background:#70c7ee}
+.buzz{position:absolute;z-index:3;width:clamp(145px,48%,310px);height:auto;object-fit:contain;left:-55%;top:12%;filter:drop-shadow(0 5px 4px #173c5c55);animation:buzzFly 8s ease-in-out infinite}
+@keyframes buzzFly{0%{left:-55%;top:12%;transform:rotate(-8deg)}35%{left:48%;top:10%;transform:rotate(7deg)}68%{left:28%;top:27%;transform:rotate(-5deg)}100%{left:110%;top:12%;transform:rotate(8deg)}}
+.ball-button{position:absolute;z-index:5;left:50%;top:50%;width:min(54%,280px);aspect-ratio:1;border:0;padding:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%);opacity:0;animation:ballBounce 2.7s cubic-bezier(.22,.75,.25,1) 1.1s forwards}
+.ball-button img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 9px 6px #12334b66)}
+@keyframes ballBounce{
+0%{opacity:0;top:-28%;transform:translate(-50%,-50%) scale(.72) rotate(-18deg)}
+12%{opacity:1;top:29%;transform:translate(-50%,-50%) scale(1.05) rotate(13deg)}
+26%{top:67%;transform:translate(-50%,-50%) scale(.94) rotate(-8deg)}
+38%{top:43%;transform:translate(-50%,-50%) scale(1.02) rotate(5deg)}
+50%{top:58%;transform:translate(-50%,-50%) scale(.98) rotate(-3deg)}
+62%{top:48%;transform:translate(-50%,-50%) scale(1.01) rotate(2deg)}
+74%,100%{opacity:1;top:50%;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+.ball-button::after{content:"";position:absolute;inset:-12px;border:4px solid white;border-radius:50%;box-shadow:0 0 0 6px #e92332,0 0 25px #fff;animation:ringPulse 1.4s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{transform:scale(.97);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+.tap-label{position:absolute;z-index:6;left:50%;top:78%;transform:translateX(-50%);width:max-content;max-width:90%;padding:10px 17px;border:3px solid white;border-radius:999px;background:#e92332;color:white;font-weight:1000;font-size:clamp(12px,3.3vw,17px);letter-spacing:.05em;text-align:center;text-shadow:0 2px 1px #8b1420;box-shadow:0 5px 0 #9b1722,0 0 18px #fff9;animation:labelPop .7s ease 3.2s both}
+@keyframes labelPop{from{opacity:0;transform:translate(-50%,12px) scale(.8)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.ball-button:focus-visible{outline:5px solid white;outline-offset:10px;border-radius:50%}
+#transition-screen,#final-screen{background:#70c7ee}
+#transition-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.skip{position:absolute;z-index:8;right:3%;top:2%;padding:8px 12px;border:2px solid #fff;border-radius:999px;background:#102b67dd;color:#fff;font-size:11px;font-weight:900}
+.final-buzz{position:absolute;z-index:2;width:28%;max-width:155px;right:-2%;top:8%;animation:floatBuzz 4s ease-in-out infinite;filter:drop-shadow(0 5px 5px #12334b66)}
+@keyframes floatBuzz{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-18px) rotate(-7deg)}}
+.controls{position:absolute;z-index:5;left:4%;right:4%;bottom:2%;display:grid;gap:clamp(5px,1vw,9px);text-align:center}
+.countdown-title{justify-self:center;padding:5px 16px;border:2px solid white;border-radius:999px;background:#e92332;color:#fff;font-weight:1000;font-size:clamp(10px,2.6vw,14px);letter-spacing:.14em;text-shadow:0 2px 1px #83121e;box-shadow:0 3px 0 #94131f}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.unit{padding:5px 2px 4px;border:2px solid white;border-radius:9px;background:linear-gradient(#173b85,#10275d);box-shadow:0 3px 0 #08183d}
+.num{display:block;font-size:clamp(16px,4.5vw,25px);line-height:1;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff}
+.caption{display:block;margin-top:4px;color:#ffe51b;font-size:clamp(7px,1.8vw,10px);font-weight:1000;letter-spacing:.05em}
+.action{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:7px 10px;border:2px solid #fff;border-radius:10px;text-decoration:none;color:#fff;font-size:clamp(10px,2.7vw,14px);font-weight:1000;letter-spacing:.025em;text-shadow:0 1px 2px #0008;box-shadow:0 4px 0 #102b67;cursor:pointer}
+.action:active{transform:translateY(2px);box-shadow:0 2px 0 #102b67}
+.confirm{background:linear-gradient(#27bd69,#08783d)}
+.no{background:linear-gradient(#f34b56,#bd1428)}
+.location{background:linear-gradient(#fff06b,#f4bd1e);color:#172b5b;text-shadow:none;box-shadow:0 4px 0 #9a7010}
+.rsvp{position:fixed;z-index:20;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#071a43c9;backdrop-filter:blur(5px)}
+.rsvp.open{display:flex}
+.rsvp-card{position:relative;width:min(90vw,390px);padding:27px 20px 20px;border:4px solid #ffe51b;border-radius:20px;background:linear-gradient(160deg,#fff,#eaf7ff);color:#102b67;text-align:center;box-shadow:0 8px 0 #102b67}
+.rsvp-card h2{margin:5px 0 8px;font-size:23px;line-height:1.05;text-transform:uppercase}
+.rsvp-card p{margin:0 0 17px;color:#38516c;font-size:13px;font-weight:600}
+.rsvp-card .action{margin-top:10px;min-height:44px}
+.close{position:absolute;right:9px;top:8px;width:32px;height:32px;border:0;border-radius:50%;background:#e92332;color:#fff;font-size:23px;font-weight:900}
+.music-toggle{position:absolute;z-index:9;right:3%;top:2%;width:38px;height:38px;border:2px solid white;border-radius:50%;background:#102b67dd;color:white;font-size:18px;display:grid;place-items:center}
+.music-note{position:absolute;z-index:9;right:15%;top:2.7%;display:none;padding:6px 10px;border:1px solid white;border-radius:999px;background:#102b67dd;color:#fff;font-size:10px;font-weight:800}
+.music-note.show{display:block}
+@media(max-width:360px){.controls{left:3%;right:3%;bottom:1.5%;gap:4px}.action{min-height:34px;padding:5px}.unit{padding:4px 1px}.countdown{gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Refinos solicitados para Louise */
+#brand-screen{z-index:100;background:radial-gradient(circle at 50% 45%,#2d6b9e 0,#153d68 48%,#071b35 100%)}
+#brand-screen::before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#d9f2ff 1px,transparent 1px);background-size:14px 14px;mask-image:radial-gradient(ellipse at center,#000 0,transparent 78%);pointer-events:none}
+.brand-signature{position:relative;z-index:1;width:86%;max-width:470px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;animation:brandIn 1s ease both}
+.brand-credit{font-size:clamp(12px,3.2vw,16px);font-weight:900;letter-spacing:.28em;text-transform:uppercase;text-shadow:0 2px 12px #0009}
+.brand-signature img{display:block;width:min(100%,430px);max-height:45vh;object-fit:contain;filter:drop-shadow(0 8px 24px #0008)}
+@keyframes brandIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+#brand-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+#brand-screen.leaving .brand-signature{animation:brandOut .5s ease both}
+@keyframes brandOut{to{opacity:0;transform:translateY(-10px) scale(1.02)}}
+.final-buzz{width:23%;max-width:128px;right:0;top:1%;animation:floatBuzz 4s ease-in-out infinite}
+.controls{left:5%;right:5%;bottom:2.1%;gap:clamp(5px,.9vw,8px)}
+.event-date{color:#fff;font-size:clamp(10px,2.7vw,14px);font-weight:850;letter-spacing:.055em;text-shadow:0 2px 5px #102b67,0 0 10px #102b67;text-align:center}
+.countdown-title{justify-self:center;padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-weight:750;font-size:clamp(10px,2.5vw,13px);letter-spacing:.17em;text-shadow:0 2px 5px #102b67;box-shadow:none}
+.countdown{display:flex;justify-content:center;align-items:baseline;gap:clamp(10px,3vw,22px);padding:1px 0}
+.unit{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0;display:flex;align-items:baseline;gap:4px}
+.num{font-size:clamp(17px,4.6vw,25px);font-weight:850;color:#fff;text-shadow:0 2px 5px #102b67}
+.caption{margin:0;color:#fff;font-size:clamp(7px,1.7vw,9px);font-weight:750;letter-spacing:.06em;text-shadow:0 2px 4px #102b67}
+.action{min-height:36px;padding:7px 15px;border:1.5px solid #ffffffd9;border-radius:999px;font-size:clamp(9px,2.4vw,12px);font-weight:850;letter-spacing:.035em;box-shadow:0 2px 7px #102b6755;text-shadow:0 1px 2px #0005}
+.confirm{background:linear-gradient(180deg,#35c979,#159456)}
+.no{background:linear-gradient(180deg,#fa6972,#d62b3c)}
+.location{background:linear-gradient(180deg,#fff18a,#f6d44d);color:#17336a;text-shadow:none;box-shadow:0 2px 7px #102b6755}
+@media(max-width:360px){.controls{bottom:1.6%;gap:4px}.countdown{gap:8px}.action{min-height:32px;padding:5px 12px}.event-date{font-size:10px}}
+
+
+/* Ajuste de contraste e identidade rosa da festa da Louise */
+#brand-screen{
+ background:
+  radial-gradient(circle at 50% 38%,#f7b6d0 0,#e987b2 35%,#b94f87 72%,#74335f 100%);
+}
+#brand-screen::before{
+ opacity:.25;
+ background-image:
+  radial-gradient(#fff 1px,transparent 1.5px),
+  radial-gradient(#ffe8f2 1px,transparent 1.5px);
+ background-size:23px 23px,37px 37px;
+ background-position:0 0,11px 13px;
+}
+.brand-signature img{
+ filter:drop-shadow(0 8px 20px #6e214c66);
+}
+.controls{
+ left:4%;right:4%;bottom:1.7%;
+ padding:10px 11px 11px;
+ gap:clamp(6px,1vw,9px);
+ border:2px solid rgba(255,235,245,.95);
+ border-radius:17px;
+ background:linear-gradient(145deg,rgba(48,31,78,.94),rgba(89,42,91,.93));
+ box-shadow:0 5px 18px rgba(20,12,48,.42),inset 0 0 0 1px rgba(255,255,255,.12);
+ backdrop-filter:blur(4px);
+}
+.event-date{
+ color:#fff;
+ font-size:clamp(10px,2.7vw,14px);
+ font-weight:950;
+ letter-spacing:.045em;
+ text-shadow:0 2px 3px #271238,0 0 8px #271238;
+}
+.countdown-title{
+ color:#ffe3ef;
+ font-size:clamp(10px,2.5vw,13px);
+ font-weight:950;
+ letter-spacing:.14em;
+ text-shadow:0 2px 4px #1b102d;
+}
+.countdown{gap:clamp(10px,3vw,22px)}
+.num{
+ color:#fff;
+ font-size:clamp(19px,4.8vw,27px);
+ font-weight:1000;
+ text-shadow:0 2px 4px #1b102d,0 0 10px #1b102d;
+}
+.caption{
+ color:#ffe3ef;
+ font-weight:950;
+ text-shadow:0 2px 3px #1b102d;
+}
+@media(max-width:360px){
+ .controls{left:3%;right:3%;bottom:1.3%;padding:8px 8px 9px;gap:5px}
+ .countdown{gap:8px}
+ .event-date{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<section id="brand-screen" class="screen active visible" aria-label="Feito com carinho por Cassia">
+ <div class="brand-signature">
+  <span class="brand-credit">FEITO COM CARINHO POR</span>
+  <img src="assets/logo-cassia-branca.png" alt="Cassia Guimaraes — Social Media | Storymaker">
+ </div>
+</section>
+<section id="opening" class="screen" aria-label="Abertura do convite">
+ <div class="stage">
+  <video class="bg-video" autoplay muted loop playsinline preload="auto"><source src="assets/ceu-abertura.mp4" type="video/mp4"></video>
+  <img class="buzz" src="assets/buzz-voando.png" alt="Buzz Lightyear voando">
+  <button id="ball" class="ball-button" aria-label="Clique na bola para abrir o convite">
+   <img src="assets/bola-botao.png" alt="Bola amarela com estrela vermelha">
+  </button>
+  <div class="tap-label">👆 TOQUE NA BOLA PARA ABRIR!</div>
+ </div>
+</section>
+<section id="transition-screen" class="screen" aria-label="Vídeo de transição">
+ <div class="stage">
+  <video id="transition-video" playsinline preload="auto"><source src="assets/video-transicao.mp4" type="video/mp4"></video>
+  <button class="skip" id="skip-transition">PULAR</button>
+ </div>
+</section>
+<section id="final-screen" class="screen" aria-label="Convite da Louise">
+ <div class="stage">
+  <video id="final-video" class="bg-video" playsinline muted loop preload="auto" poster="assets/buzz-voando.png"><source src="assets/video-convite-louise.mp4" type="video/mp4"></video>
+  <img class="final-buzz" src="assets/buzz-voando.png" alt="Buzz Lightyear voando">
+  <button id="music-toggle" class="music-toggle" aria-label="Silenciar música" title="Silenciar música">♫</button>
+  <div id="music-note" class="music-note">🎵 Amigo estou aqui</div>
+  <div class="controls">
+   <div class="event-date">SÁBADO • 16 DE JANEIRO • ÀS 15H</div>
+   <div class="countdown-title">FALTAM PARA A FESTA...</div>
+   <div class="countdown" aria-label="Contagem regressiva">
+    <div class="unit"><span class="num" id="days">--</span><span class="caption">DIAS</span></div>
+    <div class="unit"><span class="num" id="hours">--</span><span class="caption">HORAS</span></div>
+    <div class="unit"><span class="num" id="minutes">--</span><span class="caption">MIN</span></div>
+    <div class="unit"><span class="num" id="seconds">--</span><span class="caption">SEG</span></div>
+   </div>
+   <button id="open-rsvp" class="action confirm">💬 CONFIRMAR PRESENÇA</button>
+   <a id="location-link" class="action location" href="https://maps.app.goo.gl/A3bY6FVpvgAiBBmi9" target="_blank" rel="noopener">📍 COMO CHEGAR</a>
+  </div>
+ </div>
+</section>
+<div id="rsvp" class="rsvp" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+ <div class="rsvp-card">
+  <button class="close" id="close-rsvp" aria-label="Fechar">×</button>
+  <h2 id="rsvp-title">Você vem brincar com a gente?</h2>
+  <p>Confirme sua presença na festa de 3 anos da Louise!</p>
+  <a id="yes-link" class="action confirm" target="_blank" rel="noopener">✅ SIM, EU VOU!</a>
+  <a id="no-link" class="action no" target="_blank" rel="noopener">❌ NÃO PODEREI IR</a>
+ </div>
+</div>
+</main>
+<audio id="music" src="assets/amigo-estou-aqui.mp3" preload="auto" loop></audio>
+<script>
+const PARTY_DATE = new Date('2027-01-16T15:00:00-03:00');
+const PHONE = '5511955817795';
+const MAP = 'https://maps.app.goo.gl/A3bY6FVpvgAiBBmi9';
+const screens = ['opening','transition-screen','final-screen'].map(id=>document.getElementById(id));
+const brandScreen = document.getElementById('brand-screen');
+const transition = document.getElementById('transition-video');
+const finalVideo = document.getElementById('final-video');
+const music = document.getElementById('music');
+const rsvp = document.getElementById('rsvp');
+function show(id){
+ screens.forEach(s=>{s.classList.remove('visible');s.classList.remove('active')});
+ const target=document.getElementById(id);
+ target.classList.add('active');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>target.classList.add('visible')));
+}
+// Assinatura da criadora antes da animação inicial, como no convite de referência.
+setTimeout(()=>{
+ brandScreen.classList.remove('visible');
+ brandScreen.classList.add('leaving');
+ setTimeout(()=>{
+  brandScreen.classList.remove('active');
+  show('opening');
+ },520);
+},2200);
+async function enterTransition(){
+ show('transition-screen');
+ transition.currentTime=0;
+ try{await transition.play()}catch(e){showFinal()}
+}
+function showFinal(){
+ transition.pause();
+ show('final-screen');
+ finalVideo.currentTime=0;
+ finalVideo.play().catch(()=>{});
+ music.currentTime=0; music.volume=.72; music.muted=false;
+ music.play().then(()=>{document.getElementById('music-note').classList.add('show');setTimeout(()=>document.getElementById('music-note').classList.remove('show'),3000)}).catch(()=>{
+  document.getElementById('music-note').textContent='Toque em ♫ para ouvir a música';
+  document.getElementById('music-note').classList.add('show');
+ });
+}
+document.getElementById('ball').addEventListener('click',enterTransition);
+transition.addEventListener('ended',showFinal);
+document.getElementById('skip-transition').addEventListener('click',showFinal);
+document.getElementById('music-toggle').addEventListener('click',async()=>{
+ if(music.paused){music.muted=false;music.volume=.72;try{await music.play()}catch(e){}}
+ else music.muted=!music.muted;
+ document.getElementById('music-toggle').textContent=music.muted?'🔇':'♫';
+ document.getElementById('music-note').textContent=music.muted?'Música pausada':'Amigo estou aqui';
+ document.getElementById('music-note').classList.add('show');
+ setTimeout(()=>document.getElementById('music-note').classList.remove('show'),1800);
+});
+function tick(){
+ let ms=PARTY_DATE.getTime()-Date.now();
+ const fields=['days','hours','minutes','seconds'].map(id=>document.getElementById(id));
+ if(ms<=0){fields[0].textContent=ms>-86400000?'HOJE!':'CHEGOU!';fields.slice(1).forEach(x=>x.textContent='—');return}
+ const d=Math.floor(ms/86400000);ms%=86400000;
+ const h=Math.floor(ms/3600000);ms%=3600000;
+ const m=Math.floor(ms/60000);ms%=60000;
+ const s=Math.floor(ms/1000);
+ [d,String(h).padStart(2,'0'),String(m).padStart(2,'0'),String(s).padStart(2,'0')].forEach((v,i)=>fields[i].textContent=v);
+}
+tick();setInterval(tick,1000);
+function wa(text){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)}
+document.getElementById('yes-link').href=wa('Olá! Confirmo minha presença na festa de 3 anos da Louise, dia 16/01/2027 às 15h. Vou sim!');
+document.getElementById('no-link').href=wa('Olá! Infelizmente não poderei comparecer à festa de 3 anos da Louise, dia 16/01/2027 às 15h.');
+document.getElementById('location-link').href=MAP;
+document.getElementById('open-rsvp').addEventListener('click',()=>rsvp.classList.add('open'));
+document.getElementById('close-rsvp').addEventListener('click',()=>rsvp.classList.remove('open'));
+rsvp.addEventListener('click',e=>{if(e.target===rsvp)rsvp.classList.remove('open')});
+document.getElementById('yes-link').addEventListener('click',()=>rsvp.classList.remove('open'));
+document.getElementById('no-link').addEventListener('click',()=>rsvp.classList.remove('open'));
+</script>
+</body>
+</html>

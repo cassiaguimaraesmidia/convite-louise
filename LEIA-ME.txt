@@ -1,0 +1,19 @@
+CONVITE DIGITAL — LOUISE 3 ANOS | TOY STORY
+
+Como usar:
+1. Extraia o ZIP mantendo a pasta assets junto do index.html.
+2. Abra index.html no navegador para visualizar.
+3. Para publicar, envie a pasta inteira para sua hospedagem (GitHub Pages, por exemplo).
+
+Detalhes:
+- Abertura "Feito com carinho por Cassia".
+- Buzz reposicionado mais alto na tela final.
+- Contagem regressiva em texto branco, sem caixas.
+- Data do evento: sábado, 16 de janeiro de 2027, às 15h.
+- Botões arredondados e mais delicados.
+- Bola quicando e iniciando o vídeo de transição.
+- Música Amigo Estou Aqui na tela principal, com controle de áudio.
+- Confirmação / não comparecimento pelo WhatsApp e link do Maps.
+
+Observação: navegadores podem bloquear reprodução automática de áudio até haver interação.
+A música começa após a pessoa tocar na bola e assistir à transição.
