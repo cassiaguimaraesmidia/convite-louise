@@ -254,7 +254,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}
   <button id="music-toggle" class="music-toggle" aria-label="Silenciar música" title="Silenciar música">♫</button>
   <div id="music-note" class="music-note">🎵 Amigo estou aqui</div>
   <div class="controls">
-   <div class="event-date">SÁBADO • 16 DE JANEIRO • ÀS 15H</div>
+   <div class="event-date">SÁBADO • 16 DE JANEIRO • ÀS 14H</div>
    <div class="countdown-title">FALTAM PARA A FESTA...</div>
    <div class="countdown" aria-label="Contagem regressiva">
     <div class="unit"><span class="num" id="days">--</span><span class="caption">DIAS</span></div>
@@ -303,7 +303,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}
 </main>
 <audio id="music" src="assets/amigo-estou-aqui.mp3" preload="auto" loop></audio>
 <script>
-const PARTY_DATE = new Date('2027-01-16T15:00:00-03:00');
+const PARTY_DATE = new Date('2027-01-16T14:00:00-03:00');
 const PHONE = '5511955817795';
 const MAP = 'https://maps.app.goo.gl/A3bY6FVpvgAiBBmi9';
 const screens = ['opening','transition-screen','final-screen'].map(id=>document.getElementById(id));
@@ -401,8 +401,8 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 function wa(text){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)}
-document.getElementById('yes-link').href=wa('Olá! Confirmo minha presença na festa de 3 anos da Louise, dia 16/01/2027 às 15h. Vou sim!');
-document.getElementById('no-link').href=wa('Olá! Infelizmente não poderei comparecer à festa de 3 anos da Louise, dia 16/01/2027 às 15h.');
+document.getElementById('yes-link').href=wa('Olá! Confirmo minha presença na festa de 3 anos da Louise, dia 16/01/2027 às 14h. Vou sim!');
+document.getElementById('no-link').href=wa('Olá! Infelizmente não poderei comparecer à festa de 3 anos da Louise, dia 16/01/2027 às 14h.');
 document.getElementById('location-link').href=MAP;
 document.getElementById('open-rsvp').addEventListener('click',()=>rsvp.classList.add('open'));
 document.getElementById('close-rsvp').addEventListener('click',()=>rsvp.classList.remove('open'));

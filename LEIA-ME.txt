@@ -10,7 +10,7 @@ Inclui:
 - Bola animada, vídeo de transição e vídeo principal.
 - Música Amigo Estou Aqui: tentativa de iniciar no toque da bola (melhor compatibilidade com iPhone/Safari).
 - Se o iPhone bloquear o áudio, o botão ♫ fica destacado para iniciar com um toque.
-- Contagem regressiva para sábado, 16/01/2027, às 15h.
+- Contagem regressiva para sábado, 16/01/2027, às 14h.
 - Confirmação de presença e aviso de ausência pelo WhatsApp.
 - Link de localização.
 - Novo botão "Sugestões de presente" com popup: roupas tamanho 4, sapatos número 25 e brinquedos.
